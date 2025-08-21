@@ -275,11 +275,32 @@ echo "  Desktop:  ./scripts/desktop/launch-desktop.sh"
 echo "  Apps:     ./scripts/desktop/launch-app.sh [app-name]"
 echo "  Stop:     ./scripts/core/stop.sh"
 
+# Check and setup CVE hunting persistence
+CVE_PERSISTENT_DIR="./docs/cve-hunting-persistent"
+if [ ! -d "$CVE_PERSISTENT_DIR/CVE-hunting" ]; then
+    print_warning "CVE hunting persistent storage not found. Setting up..."
+    mkdir -p "$CVE_PERSISTENT_DIR/CVE-hunting"
+    
+    # Initialize directory structure
+    mkdir -p "$CVE_PERSISTENT_DIR/CVE-hunting"/{recon,exploits,tools,reports,notes,poc,findings,wordlists,payloads,screenshots,logs,templates,references}
+    
+    # Copy guides if they exist
+    if [ -d "./docs/CVE-Hunter-Guide" ]; then
+        cp -r ./docs/CVE-Hunter-Guide "$CVE_PERSISTENT_DIR/CVE-hunting/" 2>/dev/null || true
+    fi
+    if [ -f "./docs/CVE-Hunter/Kalis-CVE-Hunting-Guide.md" ]; then
+        cp ./docs/CVE-Hunter/Kalis-CVE-Hunting-Guide.md "$CVE_PERSISTENT_DIR/CVE-hunting/" 2>/dev/null || true
+    fi
+    
+    print_msg "CVE hunting persistent storage initialized"
+fi
+
 # Show workspace mount info
 echo ""
 print_msg "Persistent directories:"
 echo "  Workspace: ./workspace → /home/kali/workspace"
 echo "  Config:    ./config → /home/kali/.config"
+echo "  CVE Hunt:  ./docs/cve-hunting-persistent/CVE-hunting → /home/kali/CVE-hunting"
 
 # Check for Claude CLI setup
 if docker exec $CONTAINER_NAME which claude >/dev/null 2>&1; then

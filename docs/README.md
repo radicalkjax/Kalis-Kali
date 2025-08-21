@@ -20,12 +20,15 @@ Complete documentation for the Kali Linux Docker Desktop Environment.
 
 ```
 docs/
-├── getting-started/    # Installation and first steps
-├── guides/            # How-to guides for daily use
-├── reference/         # Technical specifications
-├── troubleshooting/   # Problem solving
-├── architecture/      # System design
-└── advanced/          # Historical/specialized topics
+├── CVE-Hunter/              # CVE hunting main guide
+├── CVE-Hunter-Guide/        # Detailed CVE documentation
+├── cve-hunting-persistent/  # Persistent CVE workspace
+├── getting-started/         # Installation and first steps
+├── guides/                  # How-to guides for daily use
+├── reference/               # Technical specifications
+├── troubleshooting/         # Problem solving
+├── architecture/            # System design
+└── advanced/                # Historical/specialized topics
 ```
 
 ## 🎯 Quick Navigation
@@ -34,6 +37,7 @@ docs/
 
 | I want to... | Go to |
 |-------------|-------|
+| Hunt for CVEs | [CVE Hunting Guide](CVE-Hunter/Kalis-CVE-Hunting-Guide.md) |
 | Install everything | [Getting Started](getting-started/README.md) |
 | Start the desktop | [Quick Start](getting-started/quickstart.md) |
 | Run GUI applications | [GUI Applications](guides/gui-applications.md) |
@@ -52,6 +56,11 @@ docs/
 | **Expert** | [Scripts Reference](reference/scripts.md) | [System Design](architecture/system-design.md) |
 
 ## 📚 Complete Documentation
+
+### CVE Hunting
+- [**CVE Hunting Master Guide**](CVE-Hunter/Kalis-CVE-Hunting-Guide.md) - Entry point for all CVE hunting
+- [**Detailed Guides**](CVE-Hunter-Guide/README.md) - Complete technical documentation
+- [**Persistent Workspace**](cve-hunting-persistent/README.md) - Your working directory
 
 ### Getting Started
 - [**Overview**](getting-started/README.md) - Start here for installation

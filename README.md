@@ -15,6 +15,9 @@ cd kali-docker-desktop
 
 # Start the Kali desktop (auto-starts Docker if needed)
 ./start.sh
+
+# Or start with CVE hunting environment
+./scripts/cve-hunt.sh
 ```
 
 That's it! The desktop will appear in a few seconds. No manual Docker startup needed.

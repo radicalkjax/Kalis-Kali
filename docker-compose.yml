@@ -15,6 +15,7 @@ services:
       - ./workspace:/home/kali/workspace
       - ./config:/home/kali/.config
       - ./scripts:/home/kali/scripts:ro
+      - ./docs/cve-hunting-persistent/CVE-hunting:/home/kali/CVE-hunting
       - /tmp/.X11-unix:/tmp/.X11-unix:rw
       - ~/.Xauthority:/home/kali/.Xauthority:rw
     # No ports needed - X11 forwarding only

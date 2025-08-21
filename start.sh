@@ -79,6 +79,13 @@ if ! docker ps --format '{{.Names}}' | grep -q "^kali-workspace$"; then
     fi
 fi
 
+# Check CVE hunting setup
+if [ -d "./docs/cve-hunting-persistent/CVE-hunting" ]; then
+    echo -e "${GREEN}[+]${NC} CVE hunting workspace available at: /home/kali/CVE-hunting"
+else
+    echo -e "${YELLOW}[*]${NC} CVE hunting workspace will be initialized on first start"
+fi
+
 # Launch desktop
 echo -e "${GREEN}[+]${NC} Launching Kali desktop..."
 ./scripts/desktop/launch-desktop.sh
